@@ -1,0 +1,59 @@
+table Customers
+	lineageTag: 79f759cf-c442-46aa-a86a-964a83681c16
+
+	column CustomerID
+		dataType: string
+		lineageTag: 1cfc589f-56f0-4554-8528-b735aca9cc5b
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: f1636a28-5c95-4b71-ad6c-c24d166cecb0
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 3fec4d8b-8303-494e-abb1-13bc1ca877b5
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 8b7f8750-62d0-48d8-859f-5aa8039a29b7
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTermsDays
+		dataType: int64
+		formatString: 0
+		lineageTag: e33558be-8350-4533-aa28-366b4b7c7ea5
+		summarizeBy: none
+		sourceColumn: PaymentTermsDays
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Documents\projets\Accounts-Receivable-Cash\data\AR_Cash_Demo_Data.xlsx"), null, true),
+				    Customers_Sheet = Source{[Item="Customers",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Customers_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"CustomerID", type text}, {"CustomerName", type text}, {"City", type text}, {"Segment", type text}, {"PaymentTermsDays", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

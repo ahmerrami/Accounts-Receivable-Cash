@@ -1,0 +1,25 @@
+relationship 2172504c-fe2a-4dfd-9d86-e9b6fd7708e9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Invoices.InvoiceDate
+	toColumn: LocalDateTable_34957ea2-8bab-4c34-8eca-0b65ca1df8c3.Date
+
+relationship 23575cb4-2df6-4c2e-a60a-921ee6fa0214
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Invoices.DueDate
+	toColumn: LocalDateTable_6438900f-0139-4895-8d8d-5475d30e18b7.Date
+
+relationship 6db05cca-dc99-4f63-b00d-41329408e575
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Payments.PaymentDate
+	toColumn: LocalDateTable_cbed5ecf-39ac-428d-82e2-32f93bbf7624.Date
+
+relationship AutoDetected_6c7643e8-4f36-49e5-967b-80d168a0fe6d
+	fromColumn: Invoices.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship AutoDetected_4195bb44-cb32-4100-82bd-24fc2e4a088d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Payments.InvoiceID
+	toColumn: Invoices.InvoiceID
+

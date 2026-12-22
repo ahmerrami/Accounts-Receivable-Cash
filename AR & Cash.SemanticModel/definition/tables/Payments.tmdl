@@ -1,0 +1,61 @@
+table Payments
+	lineageTag: fc05e6b0-03d7-43de-96a4-9de2b5ef9c4f
+
+	column PaymentID
+		dataType: string
+		lineageTag: 4cb384bb-b111-4f78-8b78-a0c12e3ebf6b
+		summarizeBy: none
+		sourceColumn: PaymentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceID
+		dataType: string
+		lineageTag: 75d27cf4-2b4b-4edb-8ca9-27049d568447
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 35533421-3747-488c-80ea-94c0d4b7334a
+		summarizeBy: none
+		sourceColumn: PaymentDate
+
+		variation Variation
+			isDefault
+			relationship: 6db05cca-dc99-4f63-b00d-41329408e575
+			defaultHierarchy: LocalDateTable_cbed5ecf-39ac-428d-82e2-32f93bbf7624.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PaidAmount
+		dataType: double
+		lineageTag: a975fb62-f30b-4aed-9a19-d1a269e83063
+		summarizeBy: sum
+		sourceColumn: PaidAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Payments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Documents\projets\Accounts-Receivable-Cash\data\AR_Cash_Demo_Data.xlsx"), null, true),
+				    Payments_Sheet = Source{[Item="Payments",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Payments_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"PaymentID", type text}, {"InvoiceID", type text}, {"PaymentDate", Int64.Type}, {"PaidAmount", type number}}),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"Type modifié",{{"PaymentDate", type date}})
+				in
+				    #"Type modifié1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

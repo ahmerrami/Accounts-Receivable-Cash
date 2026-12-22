@@ -1,0 +1,106 @@
+table Invoices
+	lineageTag: ec2137e0-0997-40a3-bd9c-7bad959d3d55
+
+	column InvoiceID
+		dataType: string
+		lineageTag: a00e8ab7-335f-466c-ac85-018e4a2e3bb1
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: 86a21d1b-ffeb-478b-bd4e-9fd3176020f5
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 53c78c2e-869a-4726-8ada-d9146c6e52d8
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		variation Variation
+			isDefault
+			relationship: 2172504c-fe2a-4dfd-9d86-e9b6fd7708e9
+			defaultHierarchy: LocalDateTable_34957ea2-8bab-4c34-8eca-0b65ca1df8c3.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3f1318c9-2629-4a41-b830-388e9ce88835
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		variation Variation
+			isDefault
+			relationship: 23575cb4-2df6-4c2e-a60a-921ee6fa0214
+			defaultHierarchy: LocalDateTable_6438900f-0139-4895-8d8d-5475d30e18b7.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Amount
+		dataType: double
+		lineageTag: 0b711159-52a4-4340-a5d6-ab47a5f33305
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PaidAmount
+		dataType: double
+		lineageTag: 81f9c452-a01e-4934-9f83-73a12b1e8ed6
+		summarizeBy: sum
+		sourceColumn: PaidAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OpenBalance
+		dataType: double
+		lineageTag: 817de3dc-e95a-465e-bd7a-4a6a72faa584
+		summarizeBy: sum
+		sourceColumn: OpenBalance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DaysOverdue
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cc55275-824e-4e72-b361-ccbbd660b357
+		summarizeBy: sum
+		sourceColumn: DaysOverdue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Invoices = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Documents\projets\Accounts-Receivable-Cash\data\AR_Cash_Demo_Data.xlsx"), null, true),
+				    Invoices_Sheet = Source{[Item="Invoices",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Invoices_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"InvoiceID", type text}, {"CustomerID", type text}, {"InvoiceDate", Int64.Type}, {"DueDate", Int64.Type}, {"Amount", type number}, {"PaidAmount", type number}, {"OpenBalance", type number}, {"DaysOverdue", Int64.Type}}),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"Type modifié",{{"InvoiceDate", type date}, {"DueDate", type date}})
+				in
+				    #"Type modifié1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

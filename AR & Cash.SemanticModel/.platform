@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AR & Cash"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f4b401e6-759f-49f8-9697-5f829841a3fb"
+  }
+}

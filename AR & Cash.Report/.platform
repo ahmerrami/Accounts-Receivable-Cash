@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AR & Cash"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "22baf833-2247-4fa8-ab07-ae191bfa3bbc"
+  }
+}
